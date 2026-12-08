@@ -1,0 +1,67 @@
+{
+  "guild_id": 0,
+  "mod_log_channel_id": 0,
+  "mod_role_ids": [],
+  "exempt_role_ids": [],
+  "watched_channel_ids": [],
+  "challenge_category_id": 0,
+  "track_presence": false,
+  "database": "watchdog.db",
+
+  "detection": {
+    "score_threshold": 50,
+    "watch_threshold": 30,
+    "window_hours": 48,
+    "keep_hours": 72,
+    "min_messages_before_scoring": 6,
+    "check_cooldown_seconds": 300,
+    "burst_merge_seconds": 90,
+
+    "weights": {
+      "clockwork": 30,
+      "exact_timing": 20,
+      "channel_desync": 30,
+      "no_sleep": 20,
+      "timestamp_nonce": 25,
+      "forward_ratio": 0,
+      "duplicate_content": 0,
+      "offline_while_posting": 0
+    },
+
+    "cadence": {
+      "min_events": 6,
+      "min_period_minutes": 15,
+      "max_period_minutes": 360,
+      "tolerance": 0.2,
+      "max_skipped_cycles": 1,
+      "min_single_cycles": 4,
+      "min_fit": 0.75,
+      "max_jitter": 0.1
+    },
+    "exact_timing": { "max_jitter": 0.03 },
+    "channel_desync": {
+      "sync_window_seconds": 300,
+      "max_sync_ratio": 0.3,
+      "max_sync_ratio_if_drifting": 0.7,
+      "min_drift_seconds": 150,
+      "min_overlap_hours": 4,
+      "stable_offset_jitter": 0.05
+    },
+    "no_sleep": { "min_span_hours": 20, "min_active_hours": 14, "max_idle_gap_hours": 4.5 },
+    "timestamp_nonce": { "min_count": 2 },
+    "context": { "min_ratio": 0.6, "min_count": 4 }
+  },
+
+  "challenge": {
+    "method": "dm_then_channel",
+    "timeout_seconds": 180,
+    "max_attempts": 3,
+    "max_new_images": 2,
+    "code_length": 5,
+    "on_fail": "log",
+    "timeout_minutes": 1440,
+    "fail_role_id": 0,
+    "recheck_after_pass_hours": [6, 12],
+    "delete_channel_after_seconds": 30
+  }
+}
